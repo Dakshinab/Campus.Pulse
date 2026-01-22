@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Campus Pulse</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Playfair+Display:wght@600;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <div id="notification-container"></div>
+    <header class="app-header">
+        <div class="logo">Campus.Pulse</div>
+        <nav>
+            <button id="update-events-btn" class="btn btn-primary"
+                style="margin-right: 10px; background-color: #fff; border: 2px solid var(--primary-color);">Update
+                Events</button>
+            <button id="add-event-btn" class="btn btn-primary">Add Event</button>
+        </nav>
+    </header>
+
+    <main>
+        <!-- specific "Find your perfect place" style hero/search bar -->
+        <section class="hero-section">
+            <h1 class="hero-title">Track, Plan, or <br />Join <span class="highlight">Events</span></h1>
+
+            <div class="search-container">
+                <div class="search-box">
+                    <div class="input-group">
+                        <label>Search Event</label>
+                        <input type="text" id="search-input" placeholder="Ex: Final Exams...">
+                    </div>
+                    <div class="input-group">
+                        <label>Category</label>
+                        <select id="category-filter">
+                            <option value="">All Categories</option>
+                            <option value="Exam">Exams</option>
+                            <option value="Sports">Sports</option>
+                            <option value="Function">Functions</option>
+                        </select>
+                    </div>
+                    <button id="search-btn" class="btn btn-primary search-btn">Search</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Featured Countdown (Nearest Event) -->
+        <section id="featured-countdown" class="featured-section hidden">
+            <div class="countdown-card featured">
+                <div class="card-header">
+                    <span class="tag">Up Next</span>
+                    <h2 id="featured-title">Loading...</h2>
+                </div>
+                <div class="timer" id="featured-timer">
+                    <div class="time-unit">
+                        <span class="num" id="days">00</span>
+                        <span class="label">Days</span>
+                    </div>
+                    <div class="time-unit">
+                        <span class="num" id="hours">00</span>
+                        <span class="label">Hours</span>
+                    </div>
+                    <div class="time-unit">
+                        <span class="num" id="minutes">00</span>
+                        <span class="label">Mins</span>
+                    </div>
+                    <div class="time-unit">
+                        <span class="num" id="seconds">00</span>
+                        <span class="label">Secs</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Main Content Grid -->
+        <div class="content-grid">
+            <!-- Left: Upcoming Events List -->
+            <section class="events-list-section">
+                <h3>Upcoming Events</h3>
+                <div id="events-container" class="events-container">
+                    <!-- Event Cards will be injected here -->
+                </div>
+            </section>
+
+            <!-- Right: 2-Year Calendar -->
+            <section class="calendar-section">
+                <h3>Calendar </h3>
+                <div id="calendar-wrapper" class="calendar-wrapper">
+                    <!-- Calendar Months will be injected here -->
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <!-- Login Modal -->
+    <div id="login-modal" class="modal hidden">
+        <div class="modal-content">
+            <span class="close-modal" id="close-login">&times;</span>
+            <h2>Admin Login</h2>
+            <form id="login-form">
+                <input type="hidden" id="login-purpose" value=""> <!-- 'add' or 'update' -->
+                <div class="form-group">
+                    <label>Username</label>
+                    <input type="text" id="username" required>
+                </div>
+                <div class="form-group">
+                    <label>Password</label>
+                    <input type="password" id="password" required>
+                </div>
+                <div id="login-error" style="color: red; margin-bottom: 10px; display: none;">Invalid credentials</div>
+                <button type="submit" class="btn btn-primary full-width">Login</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Manage Events Modal (List for Edit/Delete) -->
+    <div id="manage-events-modal" class="modal hidden">
+        <div class="modal-content" style="max-width: 600px;">
+            <span class="close-modal" id="close-manage">&times;</span>
+            <h2>Manage Events</h2>
+            <div id="manage-list" style="max-height: 400px; overflow-y: auto;">
+                <!-- List items injected here -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Add/Edit Event Modal -->
+    <div id="add-event-modal" class="modal hidden">
+        <div class="modal-content">
+            <span class="close-modal" id="close-add-event">&times;</span>
+            <h2 id="modal-title">Add New Event</h2>
+            <form id="add-event-form">
+                <input type="hidden" name="id" id="event-id">
+                <div class="form-group">
+                    <label>Event Title</label>
+                    <input type="text" name="title" required placeholder="e.g. Annual Sports Meet">
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Start Date & Time</label>
+                        <input type="datetime-local" name="start_date" required>
+                    </div>
+                    <div class="form-group">
+                        <label>End Date & Time</label>
+                        <input type="datetime-local" name="end_date" required>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>Category</label>
+                    <select name="category">
+                        <option value="General">General</option>
+                        <option value="Exam">Exam</option>
+                        <option value="Sports">Sports</option>
+                        <option value="Function">Function</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Description</label>
+                    <textarea name="description" rows="3"></textarea>
+                </div>
+                <button type="submit" class="btn btn-primary full-width">Create Event</button>
+            </form>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
