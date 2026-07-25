@@ -83,4 +83,4 @@ Campus_Enagagement/
 ```
 ## Security Notes
 
-This is a portfolio and learning project. Admin credentials are currently hardcoded in the frontend for simplicity. In a production environment, authentication should be handled server-side with hashed passwords, session management, and environment variables — not exposed in client-side JavaScript.
+This is a portfolio and learning project. Admin credentials are currently hardcoded in the frontend for simplicity. In a production environment, authentication should be handled server-side with hashed passwords, session management, and environment variables - not exposed in client-side JavaScript.
